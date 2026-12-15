@@ -1,0 +1,6 @@
+{
+    "group": "clean",
+    "seed": 3,
+    "episodes": 150,
+    "evaluation_seconds": 3.6688729030001923
+}
