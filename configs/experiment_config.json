@@ -1,0 +1,77 @@
+{
+    "environment": "CartPole-v1",
+    "algorithm": "PPO",
+    "implementation": "CleanRL",
+    "source_repository": "https://github.com/vwxyzjn/cleanrl",
+    "source_commit": "fe8d8a03c41a7ef5b523e2e354bd01c363e786bb",
+    "source_sha256": "d8dfbb7ac0b21e747b77d6e6673e566db4d6cdacc83bcebcd19cf87ad0e459ae",
+    "baseline_seeds": [
+        1,
+        2,
+        3
+    ],
+    "training_seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "training_groups": {
+        "clean": [
+            "clean",
+            0.0
+        ],
+        "iid01": [
+            "iid",
+            0.01
+        ],
+        "iid02": [
+            "iid",
+            0.02
+        ],
+        "iid04": [
+            "iid",
+            0.04
+        ],
+        "bias02": [
+            "bias",
+            0.02
+        ]
+    },
+    "initial_test_sd_rad": [
+        0.0,
+        0.01,
+        0.02,
+        0.04,
+        0.08
+    ],
+    "extended_test_sd_rad": [
+        0.0,
+        0.08,
+        0.12,
+        0.2,
+        0.3,
+        0.45
+    ],
+    "initial_episodes": 30,
+    "extended_episodes": 60,
+    "initial_evaluation_seed_start": 10000,
+    "extended_evaluation_seed_start": 20000,
+    "training_noise_seed_suffix": 2026,
+    "evaluation_noise_seed_suffix": 2027,
+    "total_timesteps": 500224,
+    "num_envs": 4,
+    "num_steps": 128,
+    "learning_rate": 0.00025,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_coef": 0.2,
+    "update_epochs": 4,
+    "num_minibatches": 4,
+    "entropy_coefficient": 0.01,
+    "value_coefficient": 0.5,
+    "device": "CPU",
+    "evaluation_action": "Greedy",
+    "training_noise_clipping": false
+}

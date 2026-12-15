@@ -1,0 +1,14 @@
+{
+    "pilot_runs": 1,
+    "baseline_reproduction_runs": 3,
+    "main_training_runs": 25,
+    "total_training_runs": 29,
+    "training_steps_including_pilot": 14016512,
+    "training_wall_clock_hours": 1.410500226446666,
+    "evaluation_wall_clock_hours": 0.07237805163833325,
+    "combined_wall_clock_hours": 1.4828782780849992,
+    "initial_evaluation_episodes": 1800,
+    "extended_evaluation_episodes": 18000,
+    "total_evaluation_episodes": 19800,
+    "device": "CPU"
+}

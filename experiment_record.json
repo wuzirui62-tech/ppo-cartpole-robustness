@@ -1,0 +1,45 @@
+[
+    {
+        "stage": "Pilot experiment",
+        "purpose": "Verify training, checkpoint saving and episode logging.",
+        "runs": 1,
+        "training_steps_per_run": 10240
+    },
+    {
+        "stage": "Baseline reproduction",
+        "purpose": "Examine noiseless PPO learning across independent seeds.",
+        "runs": 3,
+        "training_steps_per_run": 500224,
+        "final_20_mean": 492.8,
+        "final_20_sample_sd": 6.299999999999991
+    },
+    {
+        "stage": "Main training",
+        "purpose": "Compare independent observation noise and persistent bias training under matched budgets.",
+        "runs": 25,
+        "training_steps_per_run": 500224
+    },
+    {
+        "stage": "Initial evaluation",
+        "purpose": "Measure robustness under low independent observation noise.",
+        "episodes": 1800,
+        "maximum_return_episodes": 1800,
+        "minimum_return": 500.0,
+        "mean_return": 500.0
+    },
+    {
+        "stage": "Extended evaluation",
+        "purpose": "Compare robustness under stronger independent noise and persistent bias.",
+        "episodes": 18000,
+        "minimum_return": 8.0,
+        "mean_return": 381.2943333333333
+    },
+    {
+        "stage": "Behavioural analysis",
+        "purpose": "Examine pole-angle deviations, action switching and termination causes."
+    },
+    {
+        "stage": "Statistical analysis",
+        "purpose": "Estimate paired AUC differences, uncertainty and sensitivity to individual training seeds."
+    }
+]

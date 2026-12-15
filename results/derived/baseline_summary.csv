@@ -1,0 +1,4 @@
+seed,training_steps,completed_episodes,final_20_mean,final_100_mean,maximum_return
+1,500224,1605,500.0,493.57,500.0
+2,500224,1488,488.3,481.75,500.0
+3,500224,1459,490.1,486.23,500.0
