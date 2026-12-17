@@ -2,6 +2,10 @@
 
 Author: Zirui Wu
 
+[Project repository](https://github.com/wuzirui62-tech/ppo-cartpole-robustness) · Submission tag: `submission-v1`
+
+To verify the paper from the saved runs, start at [Section 4](#4-rebuild-from-the-archived-observations). To train new policies, use [Section 5](#5-train-and-evaluate-from-scratch).
+
 ## 1. Research Question
 
 Does training PPO with independent Gaussian noise in the pole-angle observation improve robustness to independent noise and persistent bias at evaluation?
@@ -44,31 +48,38 @@ The experimental extension includes:
 
 The perturbations affect only the observed pole angle. The simulator dynamics, true state transitions and reward rules are unchanged.
 
-## 4. Installation
+## 4. Rebuild from the archived observations
 
-Recorded Python version: 3.13.18
+Run commands from the directory that contains this README. The archive contains the recorded experiment, including training returns and individual evaluation episodes. Rebuilding the paper does not require training, model weights, Google Drive or a GPU.
 
-Create a fresh Python environment and install the dependencies:
+Use a fresh Python environment. The following commands use Python 3.12 and the analysis package versions used to verify the rebuild. On Windows, activate the environment with `.venv-rebuild\Scripts\activate` instead of the second command.
 
+    python -m venv .venv-rebuild
+    source .venv-rebuild/bin/activate
+    python -m pip install -r requirements-analysis.txt
+    python scripts/rebuild.py --check
+
+The script reads `configs/experiment_config.json` and `results/raw/`. It verifies the training metadata, the evaluation grid and agreement at zero test error. It recalculates the 16 archived numerical CSVs and compares them with `results/derived/` using absolute and relative tolerances of 1e-10. It also produces pooled behavioural summaries and counts by failure cause. The original files are left in place.
+
+Look for **Verified 16 archived CSV files** and the two output paths. Rebuilt tables and figures are in `rebuilt/figures/` (PDF and PNG); recalculated CSVs are in `rebuilt/results/derived/`. Section 13 lists the inputs to each display. A mismatch interrupts the run. No network connection is needed after the analysis packages are installed.
+
+To rebuild directly from the raw logs without comparing against archived summaries, omit `--check`. An alternative output directory can be selected with `--out DIRECTORY`. Figure 1 illustrates the noise model with a fixed random seed. Figure 2 summarises the recorded study design.
+
+## 5. Train and evaluate from scratch
+
+This is a separate route for repeating the actual experiment. The original training environment used Python 3.13.18 on Linux with CPU PyTorch. Start in a fresh shell in the extracted project directory. Select Python 3.13 for the commands below. Use a separate environment from Section 4.
+
+    python -m venv .venv-train
+    source .venv-train/bin/activate
     python -m pip install -r requirements.txt
+    MPLBACKEND=Agg python scripts/run_all.py
+    python scripts/rebuild.py --root PPO_CartPole
 
-The recorded package versions are provided in requirements.txt and environment/software_versions.json.
+The first script runs the pilot, three baseline runs, five training conditions and both evaluations in order. It downloads CleanRL at the pinned commit and verifies the source hash; internet access is required. CartPole-v1 is part of Gymnasium. No external dataset, saved logs or pretrained model is required. Seeds, budgets and evaluation levels are in Sections 7–9. To repeat from zero, start in a directory without an existing `PPO_CartPole` run. Completed runs may otherwise be reused.
 
-Internet access is required to retrieve the pinned CleanRL source.
+If `/content` exists (as in Colab), the output directory is `/content/PPO_CartPole`. In that case use `python scripts/rebuild.py --root /content/PPO_CartPole` as the final command and start with a fresh runtime for a new experiment.
 
-No previous training results, external datasets or pretrained checkpoints are required.
-
-## 5. Running the Experiment
-
-From the extracted project directory, run:
-
-    python scripts/run_all.py
-
-The scripts execute the experimental stages in numerical order.
-
-Use a fresh working directory to reproduce the experiment from scratch.
-
-The generated experiment directory is named PPO_CartPole.
+Block 7 produces the original analysis outputs. The final command applies the paper layout to the new logs under `PPO_CartPole/rebuilt/`. It does not compare a new experiment with the original data: numerical variation is possible across software versions and hardware. The paper reports the archived runs, not a new training run.
 
 ## 6. Experimental Stages
 
@@ -121,15 +132,15 @@ Effective training arguments are recorded in the metadata of each run.
 
 Training seeds: 1, 2, 3, 4 and 5.
 
-Three separate noiseless runs are used for baseline learning curves.
+The three baseline runs use seeds 1, 2 and 3. Their return logs match the main noiseless runs for the same seeds, so they are not additional independent replicates.
 The main experiment contains 25 training runs.
 
 ## 9. Evaluation Protocol
 
 ### Initial evaluation
 
-- Four training conditions.
-- Three training seeds per condition.
+- Noiseless and independent-noise training (0.01, 0.02, 0.04 rad).
+- Training seeds 1, 2 and 3. Test noise is independent.
 - Test SDs: 0, 0.01, 0.02, 0.04 and 0.08 rad.
 - Thirty episodes per combination.
 - Evaluation seeds: 10000 to 10029.
@@ -175,7 +186,7 @@ Confidence intervals are descriptive. The limited number of training seeds restr
 
 Pole-angle measurements use the true simulator observation before each action.
 The action switching rate is the proportion of consecutive actions that differ.
-Failure is recorded when the environment terminates an episode rather than reaching the time limit.
+A physical termination counts as a failure even at step 500. Truncation at the time limit alone is not a failure.
 
 ## 12. Results and File Mapping
 
@@ -196,34 +207,38 @@ Failure is recorded when the environment terminates an episode rather than reach
 | Additional control | results/derived/matched_training_control.csv |
 | Termination analysis | results/derived/termination_summary.csv |
 
-## 13. Figures and Tables
+## 13. Reproduce the paper figures and tables
 
-| Output | Description |
-|---|---|
-| Figure 1 | Observation errors |
-| Figure 2 | Experimental design |
-| Figure 3 | Baseline learning curves |
-| Figure 4 | Noise transfer |
-| Figure 5 | Paired AUC differences |
-| Figure 6 | Pole-angle deviation |
-| Figure 7 | Action switching |
-| Figure 8 | Failure rate |
-| Table 1 | Paired AUC results |
-| Table 2 | Error-regime contrasts |
+Run `python scripts/rebuild.py --check` once as in Section 4. All names in the last column are relative to `rebuilt/figures/`, with both `.pdf` and `.png` extensions. CSV names refer to the recalculated files under `rebuilt/results/derived/`.
 
-Figures are available in PDF and PNG formats.
-Numerical results are provided as CSV files.
-Figure 1 is an illustrative simulation of observation errors.
-Figure 2 summarises the experimental design.
-Figures 3 to 8 are generated from the experimental records.
+| Paper | Input and operation | File stem |
+|---|---|---|
+| Fig. 1 | Gaussian illustration at 0.08 rad, seed 42, 100 steps; same first draw | `figure_1_observation_errors` |
+| Fig. 2 | Run counts from both training summaries and both episode files | `figure_2_experiment_design` |
+| Fig. 3 | Baseline training logs → `baseline_learning_curves.csv`; trailing 20 completed episodes per seed | `figure_3_baseline` |
+| Fig. 4 | Extended episodes → `extended_summary.csv`; episode return by test SD | `figure_4_noise_transfer` |
+| Fig. 5 | Seed AUC values from `table_1_paired_auc.csv`; four contrasts with noiseless training | `figure_5_paired_auc` |
+| Fig. 6 | `extended_summary.csv`; mean absolute true angle before the action | `figure_6_pole_angle` |
+| Fig. 7 | `extended_summary.csv`; action switches as a percentage of successive action pairs | `figure_7_action_switching` |
+| Fig. 8 | `extended_summary.csv`; physical failures as a percentage of episodes | `figure_8_failure_rate` |
+| Table 1 | `table_1_paired_auc.csv`; paired AUC differences by test process | `table_1_paired_auc` |
+| Table 2 | `table_2_error_contrasts.csv`; paired difference under bias minus paired difference under independent noise | `table_2_error_contrasts` |
+
+In Figs. 4 and 6–8, each point is a mean of five policy means. Each policy mean uses 60 episodes. Error bars show one sample SD across training seeds. Fig. 5 instead shows paired 95% t intervals (four degrees of freedom). In both tables, a positive count is the number of strictly positive seed differences. Intervals are descriptive, without adjustment for multiple comparisons.
+
+For the pooled values in the paper, see `pooled_behaviour.csv`: average the five training conditions within each seed before taking the mean and sample SD across seeds. `failure_counts.csv` groups termination causes by test process and SD. For individual episodes use `extended_episodes.csv`, filtering `score == 500` and `failure == 1` for failures at the time limit. The additional initial evaluation plot in the archive comes from Block 5 and is not one of the eight numbered figures.
+
+For the post hoc duration check at 0.45 rad in Sections 5.7 and 6.5, use `failure_duration_by_seed.csv`. Within each seed and test process, pool physical failures across the five training conditions. The return of each failed episode is its length in steps. The `mean_failed_length` and `sd_failed_length` columns of `failure_counts.csv` summarise the seed means with equal weight. Seeds with no physical failures have no conditional duration and are excluded. All five seeds had failures at 0.45 rad.
 
 ## 14. Computational Requirements
+
+The recorded experiment ran on a Google Colab CPU runtime (Intel Xeon at 2.20 GHz, two logical CPUs, one PyTorch thread). No GPU was used.
 
 Training wall-clock time: 1.411 hours.
 
 Evaluation wall-clock time: 0.072 hours.
 
-Combined measured time: 1.483 hours.
+Combined measured time: 1.483 hours, excluding installation and plotting. This is the expected time for a full rerun on comparable hardware, not for a rebuild from saved data.
 
 Total training steps including the pilot: 14,016,512.
 
@@ -263,4 +278,4 @@ Source attribution is provided in LICENSES.md.
 
 ## 18. Acknowledgements
 
-I used ChatGPT (OpenAI, https://chatgpt.com/) to help find some of the references, reorganise the report, correct grammatical errors, refine the wording, and translate parts of the text. I also used it to format Table 1 from the archived results and to help assemble the supplementary archive.
+I used ChatGPT (OpenAI, https://chatgpt.com/) to check the report for missing content and grammatical errors, translate parts of the text, and assist with organising and packaging the supplementary materials.
