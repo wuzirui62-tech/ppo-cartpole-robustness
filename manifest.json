@@ -1,6 +1,6 @@
 {
     "LICENSES.md": "0ee366d1e28447094e52dceb48602e795ece6fcab92b16d5cfc4d4d72b7c1096",
-    "README.md": "c405db851035901848e2404263131792356ec8dc3ed5ec6807387f298a8dae73",
+    "README.md": "85acfa8568193b35a3eb7fcbc101a33ae373944507f11df5fdf8656b47b0e25e",
     "configs/experiment_config.json": "632f022c471fe9c8ea4edad0e600e3f7aff691db1cd43ee826e241a028476ecd",
     "environment/compute_summary.json": "483b69f4cefac4dc5b525d9bae3ba28929c639d12ca8f3bad9d9e1318938a697",
     "environment/evaluation_compute.csv": "90d29899cdc6178bbd9a06bd012e14e7bc49aa7c5285c2eff19bd17510102ed8",
@@ -26,9 +26,12 @@
     "figures/figure_8_failure_rate.png": "b584ffc2fd5da0b3e085b407baa31acf71f8ac1e6b99da8e2ea36a1f2f6d8c26",
     "figures/initial_noise_evaluation.pdf": "ef65eeea57e999b137084a16caebcf80c0c3d346a11e1a59d964912da210a1a5",
     "figures/initial_noise_evaluation.png": "6936053522099577707269eeefdbd9f3ab51fd48665c1b3e18c6ca61b41cc265",
-    "figures/table_1_paired_auc.pdf": "46895a06b352d4fc414c1d8313111ec745540f3469c3092ee8d379a94a3a4f36",
-    "figures/table_1_paired_auc.png": "5389f87d9cedce352d9a8ae4bbda7342411747b51f7eff6f8abdcb6777fbd23b",
+    "figures/table_1_paired_auc.pdf": "598eee91842535e3072f7d7eb148c312759b156ee051e31708bc7270c67af6f7",
+    "figures/table_1_paired_auc.png": "0526a9857ab6c695e7bd7708b8e0edcb4729b77ae348f9905de5f5887573a64d",
+    "figures/table_2_error_contrasts.pdf": "cd4f8d87df3a73cdbcf85049d209deff1e46d8085060a7b7a7257fcfcee33653",
+    "figures/table_2_error_contrasts.png": "390aec4455a00dad4def1b6da0c6bbba4020770d7207ecbbcdfd5acb642e589f",
     "licenses/CleanRL_LICENSE.txt": "c6c269472eecb009754856b5fe1029ee53b99b986f57bf22ad7c747b04799c69",
+    "requirements-analysis.txt": "d0066322d3ef6a963dfc3d2534ab36e16274c51b251f0aa9d5e6e4cdfab4504c",
     "requirements.txt": "537128ea87abd331a94aad2c9771245b3af7d0d559a65b4d831d6b21803bb1f3",
     "results/derived/baseline_learning_curves.csv": "f09d403b8cc8474c4fb6420f499db727aea310f0eebc28892c065e109dcada5b",
     "results/derived/baseline_summary.csv": "0b3ade679ad6ce7e2a8fdd2e89f743678ba26d5ceec45a842a02ce3ca7d4ea81",
@@ -243,6 +246,9 @@
     "scripts/block_5.py": "b2782a4e075452cfae50950e0e96fc8245325f4e49893c644346b744d17fad63",
     "scripts/block_6.py": "cb5dbae49287bd4d3e7e52d0cc67523ef71521781172e4a1beb347f294e58280",
     "scripts/block_7.py": "dd5b5b45ac57e9b5919d977364ee2b7bdd57207548fd9cb06e582e7639ebed86",
+    "scripts/paper_figures.py": "1c5487f6c76b3114323933eb72ff42e23045e7c4c2a304668e640b9a6112242c",
+    "scripts/rebuild.py": "ceb74ec365aafb1f344558daf0dcc7ef808e2db9af3e0fbf65a40d139d0f6b1e",
+    "scripts/report_tables.py": "6d27c0c78de14dc3a235d1e9436fb1dc2758b13d3a8a2d7d5d421595f055f3b7",
     "scripts/run_all.py": "2d0ca28a2cf3c8dc5a51e92abd8df5499bc0f7295a61cc3d95e28fc83082669a",
     "src/ppo.py": "d8dfbb7ac0b21e747b77d6e6673e566db4d6cdacc83bcebcd19cf87ad0e459ae"
 }

@@ -2,7 +2,9 @@
 
 Author: Zirui Wu
 
-[Project repository](https://github.com/wuzirui62-tech/ppo-cartpole-robustness) · Submission tag: `submission-v1`
+[Project repository](https://github.com/wuzirui62-tech/ppo-cartpole-robustness) · [Experiment snapshot `c789a21`](https://github.com/wuzirui62-tech/ppo-cartpole-robustness/tree/c789a21b5f5bdd20dfd7c536537c5286d1f59a55)
+
+The experimental code and recorded results are archived at `c789a21`. This supplementary package retains the same training and evaluation scripts, configuration, raw logs and numerical results. It adds a separate route for rebuilding the figures and both formatted tables without retraining. For that route, use this package, which includes `requirements-analysis.txt` and `scripts/rebuild.py`. Those additions are not in the earlier snapshot.
 
 To verify the paper from the saved runs, start at [Section 4](#4-rebuild-from-the-archived-observations). To train new policies, use [Section 5](#5-train-and-evaluate-from-scratch).
 
@@ -79,7 +81,7 @@ The first script runs the pilot, three baseline runs, five training conditions a
 
 If `/content` exists (as in Colab), the output directory is `/content/PPO_CartPole`. In that case use `python scripts/rebuild.py --root /content/PPO_CartPole` as the final command and start with a fresh runtime for a new experiment.
 
-Block 7 produces the original analysis outputs. The final command applies the paper layout to the new logs under `PPO_CartPole/rebuilt/`. It does not compare a new experiment with the original data: numerical variation is possible across software versions and hardware. The paper reports the archived runs, not a new training run.
+Block 7 produces the original analysis outputs and a preview of Table 1. Use the final command for the formatted versions of both tables. The final command applies the paper layout to the new logs under `PPO_CartPole/rebuilt/`. It does not compare a new experiment with the original data: numerical variation is possible across software versions and hardware. The paper reports the archived runs, not a new training run.
 
 ## 6. Experimental Stages
 
@@ -214,21 +216,21 @@ Run `python scripts/rebuild.py --check` once as in Section 4. All names in the l
 | Paper | Input and operation | File stem |
 |---|---|---|
 | Fig. 1 | Gaussian illustration at 0.08 rad, seed 42, 100 steps; same first draw | `figure_1_observation_errors` |
-| Fig. 2 | Run counts from both training summaries and both episode files | `figure_2_experiment_design` |
+| Fig. 2 | Counts from baseline curves, the main training summary and both episode files | `figure_2_experiment_design` |
 | Fig. 3 | Baseline training logs → `baseline_learning_curves.csv`; trailing 20 completed episodes per seed | `figure_3_baseline` |
 | Fig. 4 | Extended episodes → `extended_summary.csv`; episode return by test SD | `figure_4_noise_transfer` |
-| Fig. 5 | Seed AUC values from `table_1_paired_auc.csv`; four contrasts with noiseless training | `figure_5_paired_auc` |
+| Fig. 5 | Seed AUC differences from `table_1_paired_auc.csv`; four contrasts with noiseless training | `figure_5_paired_auc` |
 | Fig. 6 | `extended_summary.csv`; mean absolute true angle before the action | `figure_6_pole_angle` |
-| Fig. 7 | `extended_summary.csv`; action switches as a percentage of successive action pairs | `figure_7_action_switching` |
-| Fig. 8 | `extended_summary.csv`; physical failures as a percentage of episodes | `figure_8_failure_rate` |
+| Fig. 7 | `extended_summary.csv`; fraction of successive action pairs that change | `figure_7_action_switching` |
+| Fig. 8 | `extended_summary.csv`; fraction of episodes ending in physical failure | `figure_8_failure_rate` |
 | Table 1 | `table_1_paired_auc.csv`; paired AUC differences by test process | `table_1_paired_auc` |
 | Table 2 | `table_2_error_contrasts.csv`; paired difference under bias minus paired difference under independent noise | `table_2_error_contrasts` |
 
-In Figs. 4 and 6–8, each point is a mean of five policy means. Each policy mean uses 60 episodes. Error bars show one sample SD across training seeds. Fig. 5 instead shows paired 95% t intervals (four degrees of freedom). In both tables, a positive count is the number of strictly positive seed differences. Intervals are descriptive, without adjustment for multiple comparisons.
+In Figs. 4 and 6–8, each point is a mean of five policy means. Each policy mean uses 60 episodes. Error bars show one sample SD across training seeds. Fig. 5 instead shows paired 95% t intervals (four degrees of freedom). In both tables, “Gains” counts strictly positive seed differences. Figures 7 and 8 show fractions; multiply by 100 to obtain percentages. Intervals are descriptive, without adjustment for multiple comparisons.
 
 For the pooled values in the paper, see `pooled_behaviour.csv`: average the five training conditions within each seed before taking the mean and sample SD across seeds. `failure_counts.csv` groups termination causes by test process and SD. For individual episodes use `extended_episodes.csv`, filtering `score == 500` and `failure == 1` for failures at the time limit. The additional initial evaluation plot in the archive comes from Block 5 and is not one of the eight numbered figures.
 
-For the post hoc duration check at 0.45 rad in Sections 5.7 and 6.5, use `failure_duration_by_seed.csv`. Within each seed and test process, pool physical failures across the five training conditions. The return of each failed episode is its length in steps. The `mean_failed_length` and `sd_failed_length` columns of `failure_counts.csv` summarise the seed means with equal weight. Seeds with no physical failures have no conditional duration and are excluded. All five seeds had failures at 0.45 rad.
+The original figures and the PNGs of both paper tables are in `figures/`. The table PDFs are vector renderings of the same data. The rebuild uses Caladea if installed, otherwise STIX General. Font rendering and small layout details can vary across machines; the numerical comparisons use the unrounded CSVs.
 
 ## 14. Computational Requirements
 
@@ -253,11 +255,12 @@ Individual training and evaluation times are recorded in the environment directo
 - licenses/: Third-party licence.
 - results/raw/: Original training and evaluation records.
 - results/derived/: Aggregated results and statistical analysis.
-- scripts/: Experiment and analysis scripts.
+- scripts/: `run_all.py` and Blocks 1–7 run the original experiment. `rebuild.py` computes statistics from the logs, `paper_figures.py` draws the plots and `report_tables.py` formats the two tables.
 - src/: Original CleanRL implementation.
-- requirements.txt: Software dependencies.
+- requirements.txt: Software versions for full training and evaluation.
+- requirements-analysis.txt: Dependencies for the rebuild without training.
 - experiment_record.json: Experimental stages and purposes.
-- manifest.json: File checksums.
+- manifest.json: SHA-256 checksums of all other files in this package.
 
 ## 16. Reproducibility and Limitations
 
@@ -278,4 +281,4 @@ Source attribution is provided in LICENSES.md.
 
 ## 18. Acknowledgements
 
-I used ChatGPT (OpenAI, https://chatgpt.com/) to check the report for missing content and grammatical errors, translate parts of the text, and assist with organising and packaging the supplementary materials.
+I used ChatGPT (OpenAI, https://chatgpt.com/) to check the report for missing content and grammatical errors, translate parts of the text, and assist with organising and packaging the supplementary materials. I also used ChatGPT to generate the README file.
